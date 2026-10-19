@@ -15,7 +15,7 @@
 \newcommand{\Tzb}{\overline{T}_0}
 \newcommand{\sq}{\sqrt{3}}
 
-\title{Two convex polygons with only non-periodic tilings:\\ a computer-assisted dissection of an aperiodic monotile}
+\title{An Aperiodic Set of Two Convex Polygons}
 \author{Andrew Bayly\thanks{Code, computations and a first draft of this text were developed with the assistance of Claude (Anthropic); the author is responsible for the content. \texttt{andrew.bayly@mac.com}}}
 \date{Draft of 8 October 2026 --- not peer reviewed}
 
@@ -23,14 +23,16 @@
 \maketitle
 
 \begin{abstract}
-Smith, Myers, Kaplan and Goodman-Strauss found a continuous family $\mathrm{Tile}(a,b)$ of non-convex polygons, containing the ``hat'', each of which tiles the plane but never with a translational symmetry. We cut one member, $\mathrm{Tile}(299,240)$, into five convex pieces: one heptagon $\Tz$, three pentagons $\To$ and one mirror-image pentagon $\Tob$. Using exact arithmetic we enumerate, for each prototile, all ways it can be surrounded by tiles of the set, in the sense of a ``corona'', and prune those that cannot be extended. The surviving coronas show that in every tiling by $\Tz$, $\To$ and their reflections, with no matching rules and no edge-to-edge requirement, the tiles group uniquely into copies of $\mathrm{Tile}(299,240)$. Consequently every such tiling is the dissection of a tiling by the parent tile and has no translational symmetry. The argument is computer assisted and has not been reviewed independently; we describe the checks that were made (an independent second implementation, mutation tests, and a test against genuine tilings obtained from the hat substitution system), and the assumptions on which the result depends. Because no convex polygon is an aperiodic monotile (Rao, unrefereed), two prototiles is, conditionally, the smallest possible number for convex polygons.
+The smallest known aperiodic sets of convex polygons without matching rules have three tiles (Ammann), and Sugimoto asked whether a set of two exists. We give such a set, subject to a computer-assisted argument. Smith, Myers, Kaplan and Goodman-Strauss found a continuous family $\mathrm{Tile}(a,b)$ of non-convex polygons, containing the ``hat'', each of which tiles the plane but never with a translational symmetry. We cut one member, $\mathrm{Tile}(299,240)$, into five convex pieces: one heptagon $\Tz$, three pentagons $\To$ and one mirror-image pentagon $\Tob$. Using exact arithmetic we enumerate, for each prototile, all ways it can be surrounded by tiles of the set, in the sense of a ``corona'', and prune those that cannot be extended. The surviving coronas show that in every tiling by $\Tz$, $\To$ and their reflections, with no matching rules and no edge-to-edge requirement, the tiles group uniquely into copies of $\mathrm{Tile}(299,240)$. Consequently every such tiling is the dissection of a tiling by the parent tile and has no translational symmetry. The argument is computer assisted and has not been reviewed independently; we describe the checks that were made (an independent second implementation, mutation tests, and a test against genuine tilings obtained from the hat substitution system), and the assumptions on which the result depends. Because no convex polygon is an aperiodic monotile (Rao, unrefereed), two prototiles is, conditionally, the smallest possible number for convex polygons.
 \end{abstract}
 
 \section{Introduction}
 
 A \emph{tile set} is aperiodic if it admits tilings of the plane but none of them has a nonzero translation among its symmetries. For a long time all known aperiodic sets needed several tiles or decorations (matching rules). Smith, Myers, Kaplan and Goodman-Strauss \cite{SMKG24} found a single aperiodic tile, the ``hat'', and showed that it lies in a continuous family $\mathrm{Tile}(a,b)$ of aperiodic tiles whose tilings are combinatorially equivalent. All of these tiles are non-convex polygons. Rao \cite{Rao17} reports by computer search that the 15 known families of convex pentagons that tile the plane are complete, so that no convex polygon can be an aperiodic monotile; this is relied on in \cite{SMKG24}, although to our knowledge Rao's proof has not appeared in a refereed journal.
 
-It is therefore natural to ask for aperiodic \emph{sets} of convex polygons, and for the smallest such set. Sugimoto \cite{Sug24} has proposed sets of three convex polygons, obtained by dissecting $\mathrm{Tile}(1,1)$, without matching rules and without reflections; aperiodicity is left unproven there. A further paper \cite{Sug26} considers pairs of \emph{concave} polygons derived from the hat and turtle and leaves open whether any of them is aperiodic.
+The question of aperiodic \emph{sets} of convex polygons is older than the monotile. Sugimoto \cite{Sug16} poses, as Problem (ii) of his paper \emph{Convex polygons for aperiodic tiling}, the search for the smallest aperiodic sets of prototiles that are unmarked convex polygons (no matching conditions), and asks: ``Is there a set of prototiles with a size less than or equal to two that is aperiodic?'' He recalls that ``there is a set of three convex polygons that are aperiodic with no matching condition on the edges'': Ammann's example, one convex hexagon and two convex pentagons, obtained by recomposing the Penrose rhombuses (see \cite{GS87} and the references in \cite{Sug16}). To our knowledge this three-tile construction remains the smallest known aperiodic set of unmarked convex polygons. More recently Sugimoto \cite{Sug24} has proposed further sets of three convex polygons, obtained by dissecting $\mathrm{Tile}(1,1)$, without reflections; aperiodicity is left unproven there. A further paper \cite{Sug26} considers pairs of \emph{concave} polygons derived from the hat and turtle and leaves open whether any of them is aperiodic.
+
+This paper answers Problem (ii) in the affirmative, subject to the caveats described below: we exhibit a set of two unmarked convex polygons that admits tilings of the plane but only non-periodic ones. Our tiles may be reflected, as is the convention for monohedral tilings; as far as we can tell \cite{Sug16} does not say whether reflections are intended in Problem (ii); whether they can be dispensed with is left open (Section~\ref{sec:discussion}).
 
 \paragraph{Result.} We dissect $\mathrm{Tile}(299,240)$ into five convex pieces: three congruent pentagons $\To$, a fourth pentagon that is the mirror image $\Tob$ of the first, and a heptagon $\Tz$ (Figure~\ref{fig:tile}, Table~\ref{tab:data}). Let $\Sigma=\{\Tz,\Tzb,\To,\Tob\}$, where the bar denotes mirror image.
 
@@ -189,7 +191,7 @@ For $b=1$ and a grid of values of $a$ and $d$ we constructed the dissection nume
 \caption{Floating-point scan of the dissection parameters ($b=1$). Green points reproduce the pattern proved above for $(299,240,208)$ (red star).}\label{fig:param}
 \end{figure}
 
-\section{Discussion and open questions}
+\section{Discussion and open questions}\label{sec:discussion}
 
 \begin{itemize}
 \item \textbf{Dependence on external results.} (i) The aperiodicity of $\mathrm{Tile}(a,b)$ \cite{SMKG24}, published; we use only the statement for $b/a=240/299$ (Theorem 6.1 transfers the hat's absence of periodic tilings to this case). (ii) For the minimality statement, Rao's classification \cite{Rao17}, which we do not re-prove; the preprint reports a computer search. Hales reported (blog post, 2017) verifying part of it. A refereed statement would be welcome.
@@ -201,6 +203,8 @@ For $b=1$ and a grid of values of $a$ and $d$ we constructed the dissection nume
 \bibitem{SMKG24} D.~Smith, J.~S.~Myers, C.~S.~Kaplan, C.~Goodman-Strauss, \emph{An aperiodic monotile}, Combinatorial Theory \textbf{4}(1) (2024), \#6; arXiv:2303.10798.
 \bibitem{SMKG23} D.~Smith, J.~S.~Myers, C.~S.~Kaplan, C.~Goodman-Strauss, \emph{A chiral aperiodic monotile}, arXiv:2305.17743.
 \bibitem{Rao17} M.~Rao, \emph{Exhaustive search of convex pentagons which tile the plane}, arXiv:1708.00274 (2017).
+\bibitem{Sug16} T.~Sugimoto, \emph{Convex polygons for aperiodic tiling}, arXiv:1602.06372.
+\bibitem{GS87} B.~Gr\"unbaum, G.~C.~Shephard, \emph{Tilings and Patterns}, W.~H.~Freeman, New York, 1987.
 \bibitem{Sug24} T.~Sugimoto, \emph{Aperiodic sets of three types of convex polygons}, arXiv:2404.00534.
 \bibitem{Sug26} T.~Sugimoto, \emph{Tile sets consisting of two types of concave polygons derived from periodic tilings corresponding to non-periodic tilings with hat and turtle tiles}, arXiv:2609.09603 (2026).
 \bibitem{hatviz} C.~S.~Kaplan, \emph{hatviz}, \url{https://github.com/isohedral/hatviz} (BSD 3-clause).
