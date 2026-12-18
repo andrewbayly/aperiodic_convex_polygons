@@ -1,5 +1,7 @@
 # Aperiodic sets of two convex polygons obtained by dissecting Smith et al.'s monotile
 
+Note: This repository contains a computer-assisted proof, and the latest version of my paper no longer needs that. The paper now relies exclusively on a hand-proof. 
+
 **Status: computer-assisted argument by a single author, not independently reviewed. Please read "Caveats" before relying on anything here.**
 
 ## What this is
